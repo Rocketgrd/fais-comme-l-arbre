@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fais comme l'arbre ! / Gwenaëlle PERROUSSET</title>
+    <link rel="stylesheet" href="style%20v2.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <img src="fca no back cropped.png" id="top1" alt="Logo Fais comme l'arbre">
+        <a href="#intro"><img src="Fais%20comme%20l'arbre%20Navbar.png" id="top2" alt="Fais comme l'arbre"></a>
+        <input type="checkbox" id="checkbox">
+        <label for="checkbox" id="icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </label>
+        <ul>
+            <li><a href="#intro">Accueil</a></li>
+            <li class="dropdown">
+                <a href="#seances" class="dropdown-toggle">Séances</a>
+                <div class="content">
+                    <a href="#seances1">Individuelles</a>
+                    <hr class="hr1">
+                    <a href="#seances2">En groupe</a>
+                </div>
+            </li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="intro" class="card">
+            <h1>Fais comme l'arbre</h1>
+            <h2>Gwenaëlle Perrousset</h2>
+            <p>La psychopédagogie, c’est apprendre à apprendre.</p>
+        </section>
+
+        <section id="qui-suis-je" class="card">
+            <h2>Qui je suis ?</h2>
+            <ul>
+                <li>Maman atypique de 3 enfants</li>
+                <li>20 ans d’expérience en éducation spécialisée</li>
+                <li>Licence en sciences de l’éducation</li>
+                <li>Certifiée en psychopédagogie positive</li>
+                <li>Agréée par l’Éducation Nationale</li>
+            </ul>
+            <button class="btn-more">Voir mon parcours complet</button>
+        </section>
+
+        <section id="seances1" class="card" style="position: relative;">
+            <h2>En séance individuelle</h2>
+            <ul>
+                <li>Espace d’écoute confidentiel</li>
+                <li>Ateliers participatifs (émotions, estime de soi)</li>
+                <li>Hypnose symbolique</li>
+                <li>Outils à réutiliser (Mind Mapping, arbre de vie)</li>
+                <li>Test de Douance — 660€</li>
+            </ul>
+            <p><strong>Tarif : 60€/séance</strong></p>
+        </section>
+
+        <section id="seances2" class="card" style="position: relative;">
+            <h2>En séance de groupe</h2>
+            <ul>
+                <li>Cadre sécurisant pour échanges et réflexions</li>
+                <li>Ateliers de médiation créatifs</li>
+                <li>Intelligence émotionnelle</li>
+            </ul>
+        </section>
+
+        <section id="ateliers" class="card">
+            <h2>Les ateliers</h2>
+            <ul>
+                <li><strong>Émotions & Besoins</strong> — 12 séances de 2h — 8/10 pers</li>
+                <li><strong>Mind Mapping</strong> — 2h — 12 à 14 pers</li>
+                <li><strong>CNV</strong> — 2h — 8 à 10 pers</li>
+                <li><strong>Estime de soi</strong> — 2h — 4 à 6 pers</li>
+                <li><strong>Arbre de vie</strong> — 2h — 6 à 8 pers</li>
+                <li><strong>Qu’en dit-on ?</strong> — 2h — 6 à 8 pers</li>
+            </ul>
+            <p><strong>Tarifs : devis sur demande</strong></p>
+        </section>
+    </main>
+
+    <hr class="hr2">
+    <footer>
+        <div class="footer">
+            <p>
+                Gwenaëlle Perrousset<br>
+                Psycho-pédagogue<br>
+            </p>
+            <br>
+            06 58 93 00 79
+        </div>
+    </footer>
+
+    <script>
+        const checkbox = document.getElementById("checkbox");
+        const links = document.querySelectorAll("nav ul li a");
+
+        links.forEach(link => {
+            link.addEventListener("click", (e) => {
+                if (
+                    window.innerWidth <= 700 &&
+                    link.classList.contains("dropdown-toggle")
+                ) {
+                    e.preventDefault();
+                    return;
+                }
+                checkbox.checked = false;
+            });
+        });
+
+        const dropdownToggle = document.querySelector(".dropdown-toggle");
+        const dropdownContent = document.querySelector(".content");
+
+        dropdownToggle.addEventListener("click", function(e) {
+            if (window.innerWidth <= 700) {
+                e.preventDefault();
+                dropdownContent.classList.toggle("active");
+            }
+        });
+
+        const OFFSET = document.querySelector("nav").offsetHeight;
+
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener("click", function (e) {
+                const targetId = this.getAttribute("href");
+                if (targetId === "#") return;
+
+                const target = document.querySelector(targetId);
+                if (!target) return;
+
+                e.preventDefault();
+
+                const targetPosition =
+                    target.getBoundingClientRect().top +
+                    window.pageYOffset -
+                    OFFSET;
+
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: "smooth"
+                });
+
+                if (checkbox) checkbox.checked = false;
+            });
+        });
+    </script>
+
+</body>
+</html>

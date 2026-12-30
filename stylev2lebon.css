@@ -1,0 +1,427 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+a {
+    color: teal;
+    text-decoration: none;
+}
+
+a:visited {
+    color: gray;
+}
+body {
+    background-color: rgb(255, 253, 244);
+    font-family: "Poppins", sans-serif;
+    color: rgba(0, 0, 0, 0.8);
+}
+    
+
+
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 26px 0;
+    height: calc(4vw + 30px);
+    background: rgba(255, 253, 244, 0.85); /* semi-transparent */
+    border-bottom: 1px solid goldenrod;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(1px); /* 🔥 FLUO ICI */
+    -webkit-backdrop-filter: blur(11px); /* pour Safari */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+html{
+scroll-padding-top:120px;
+}
+
+
+#top1 {
+    height: calc(4vw + 30px);
+}
+
+#top2 {
+    height: calc(1vw + 30px);
+    
+}
+#profil{
+    height: 28vh;
+    float: right
+}
+ul {
+    list-style: none;
+}
+
+ul li {
+    display: inline-block;
+}
+
+ul li a {
+    text-decoration: none;
+    color: inherit;
+    padding: 12px 15px;
+    border-radius: 7px;
+    transition: background 0.3s, color 0.3s;
+}
+
+ul li a:hover,
+ul li a.active {
+    background: rgb(220, 178, 74);
+    color: #fff;
+}
+
+li a:active,
+ul li a:focus-visible {
+    background-color: goldenrod;
+    color: #fff;
+    transform: scale(0.97);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 180px;
+    background: rgb(255, 253, 244);
+    border: 1px solid goldenrod;
+    border-radius: 12px;
+    z-index: 1000;
+}
+
+.content a {
+    display: block;
+    padding: 10px 15px;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.content a:hover,
+.content a:active,
+.content a:focus-visible {
+    background-color: goldenrod;
+    color: #fff;
+}
+
+@media (min-width: 701px) {
+    .dropdown:hover .content {
+        display: block;
+    }
+}
+
+#icon {
+    display: none;
+    background-color: rgb(255, 253, 244);
+   padding: 5px 7px 3px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid goldenrod;
+   transition: background-color 0.25s, transform 0.15s;
+}
+
+#icon svg {
+    height: 28px;
+    color: goldenrod;
+    transition: color 0.25s;
+}
+
+/* desktop */
+#icon:hover {
+    background-color: goldenrod;
+}
+
+#icon:hover svg {
+    color: #fff;
+}
+
+/* mobile tap */
+#icon:active,
+#icon:focus-visible {
+    background-color: goldenrod;
+    transform: scale(0.95);
+}
+
+#icon:active svg,
+#icon:focus-visible svg {
+    color: #fff;
+}
+
+
+#checkbox {
+    display: none;
+}
+
+
+
+
+
+.intro {
+    background: url("7d06da30-60ad-4a7d-8936-f92004d7eba7.jpg") no-repeat top center / cover;
+}
+
+#contact {
+    background: url("7d06da30-60ad-4a7d-8936-f92004d7eba7.jpg") no-repeat left center / cover;
+}
+
+#seances {
+    background: url("7d06da30-60ad-4a7d-8936-f92004d7eba7.jpg") no-repeat right center / cover;
+}
+
+#ateliers {
+    background: url("7d06da30-60ad-4a7d-8936-f92004d7eba7.jpg") no-repeat bottom center / cover;
+}
+
+#presentation {
+    background: url("7d06da30-60ad-4a7d-8936-f92004d7eba7.jpg") no-repeat bottom center / cover;
+}
+.intro::after,
+#contact::after,
+#presentation::after,
+#seances::after,
+#ateliers::after {
+    content: none;
+}
+
+
+
+
+
+.sections {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 1400px;
+    margin: 1.5rem auto;
+    gap: 1.5rem;
+    
+}
+
+.intro,
+.ateliers {
+    grid-column: 1 / -1;    
+}
+
+#contact {
+    grid-column: 1 / -1;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.intro {
+    position: relative;
+    
+    padding: 3rem;
+    overflow: hidden;
+}
+
+
+
+.intro > * {
+    position: relative;
+}
+
+
+.intro,
+.contact,
+.seances,
+.presentation,
+.ateliers {
+    padding: 1.5rem;
+    border: 2px solid goldenrod;
+    scroll-margin-top: 100px;
+    border-radius: 12px;
+}
+
+.contact {
+    
+    
+    
+    padding: 3rem;
+    overflow: hidden;
+    position: relative;
+    color: rgba(0, 0, 0, 0.8)
+}
+
+
+.contact > * {
+    position: relative;
+}
+
+.seances {
+    
+    
+    
+    padding: 3rem;
+    overflow: hidden;
+    position: relative;
+    color: rgba(0, 0, 0, 0.8)
+}
+
+
+
+.seances > * {
+    position: relative;
+}
+
+
+.ateliers {
+    
+    
+    
+    padding: 3rem;
+    overflow: hidden;
+    position: relative;
+    color: rgba(0, 0, 0, 0.8)
+}
+
+
+.ateliers > * {
+    position: relative;
+}
+.presentation {
+    padding: 3rem;
+    overflow: hidden;
+    position: relative;
+    color: rgba(0, 0, 0, 0.8)
+}
+
+.presentation > * {
+    position: relative;
+}
+
+h1 {
+    text-align: center;
+    margin: 1vw;
+    text-decoration: underline goldenrod;
+}
+
+h3 {
+    text-align: center
+}
+footer {
+    position: relative;
+    width: min(55vw, 115px);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+}
+
+.leaf-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: -1;
+}
+.footer {
+    text-align: center;
+}
+
+.footer p {
+    font-size: 0.81rem;
+    line-height: 1.35;
+    position: relative;
+    z-index: 1;
+}
+
+.hr1,
+.hr2 {
+    border: none;
+    height: 1px;
+}
+
+.hr1 {
+    background-color: goldenrod;
+}
+
+.hr2 {
+    background-color: rgb(30, 133, 60);
+}
+
+@media (max-width: 750px) {
+    .sections {
+        grid-template-columns: 1fr;
+    }
+
+    nav ul {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        min-height: calc(100vh - 71px);
+        background: rgb(221, 219, 209);
+        text-align: center;
+        display: none;
+        margin-top: calc(4vw + 30px);
+    }
+
+   nav ul li {
+        display: block;
+        
+        padding: 0;           /* on nettoie */
+        margin: 3.6rem 0;
+    }
+    
+    ul li a {
+        padding: 14px 18px;     /* zone cliquable confortable */
+        font-size: 1.05rem;
+    }
+    
+    #icon {
+        display: block;
+    }
+
+    #checkbox:checked ~ ul {
+        display: block;
+    }
+
+    .dropdown {
+        position: static;
+    }
+
+    .content {
+    position: static;
+    transform: none;
+    background: rgb(221, 219, 209);
+    max-width: 220px;
+    margin: 8px auto 0;
+    border-radius: 6px;
+
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+    }
+
+   .content.active {
+    max-height: 300px;
+    opacity: 1;
+    display: block;
+    }
+    .dropdown-toggle{
+cursor:pointer;
+    }
+     
+    
+}
+
+
+@media (max-width: 400px){
+    #top2{
+        display: none
+        
+    }
+}

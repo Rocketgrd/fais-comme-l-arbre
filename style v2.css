@@ -1,0 +1,325 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(255, 253, 244);
+    font-family: "Poppins", sans-serif;
+    color: rgba(0, 0, 0, 0.8);
+}
+
+/* Navbar avec flou */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 26px 0;
+    height: calc(4vw + 30px);
+    background: rgba(255, 253, 244, 0.85);
+    border-bottom: 1px solid goldenrod;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+#top1 {
+    height: calc(4vw + 30px);
+}
+
+#top2 {
+    height: calc(1vw + 30px);
+}
+
+ul {
+    list-style: none;
+}
+
+ul li {
+    display: inline-block;
+}
+
+ul li a {
+    text-decoration: none;
+    color: inherit;
+    padding: 12px 15px;
+    border-radius: 7px;
+    transition: background 0.3s, color 0.3s;
+}
+
+ul li a:hover,
+ul li a.active {
+    background: rgb(220, 178, 74);
+    color: #fff;
+}
+
+li a:active,
+ul li a:focus-visible {
+    background-color: goldenrod;
+    color: #fff;
+    transform: scale(0.97);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 180px;
+    background: rgb(255, 253, 244);
+    border: 1px solid goldenrod;
+    border-radius: 12px;
+    z-index: 1000;
+}
+
+.content a {
+    display: block;
+    padding: 10px 15px;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.content a:hover,
+.content a:active,
+.content a:focus-visible {
+    background-color: goldenrod;
+    color: #fff;
+}
+
+@media (min-width: 701px) {
+    .dropdown:hover .content {
+        display: block;
+    }
+}
+
+#icon {
+    display: none;
+    background-color: rgb(255, 253, 244);
+    padding: 5px 7px 3px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid goldenrod;
+    transition: background-color 0.25s, transform 0.15s;
+}
+
+#icon svg {
+    height: 28px;
+    color: goldenrod;
+    transition: color 0.25s;
+}
+
+#icon:hover {
+    background-color: goldenrod;
+}
+
+#icon:hover svg {
+    color: #fff;
+}
+
+#icon:active,
+#icon:focus-visible {
+    background-color: goldenrod;
+    transform: scale(0.95);
+}
+
+#icon:active svg,
+#icon:focus-visible svg {
+    color: #fff;
+}
+
+#checkbox {
+    display: none;
+}
+
+/* Cartes avec fond semi-transparent */
+.card {
+    background: rgba(255, 253, 244, 0.9);
+    border: 2px solid goldenrod;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    scroll-margin-top: 100px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.card h2 {
+    text-align: center;
+    margin: 0.5rem 0 1rem;
+    color: #000;
+    text-decoration: underline goldenrod;
+}
+
+.card ul {
+    list-style: none;
+    padding-left: 1.2rem;
+    margin: 0.5rem 0;
+}
+
+.card ul li {
+    margin: 0.3rem 0;
+    position: relative;
+    padding-left: 1.2rem;
+}
+
+.card ul li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: goldenrod;
+}
+
+.card p {
+    margin: 0.5rem 0;
+    line-height: 1.5;
+}
+
+.btn-more {
+    background: goldenrod;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.btn-more:hover {
+    background: #d4b23a;
+}
+
+/* Background pour les sections sans image */
+#seances1::before,
+#seances2::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(255, 253, 244, 0.92) 0%,
+            rgba(255, 253, 244, 0.75) 25%,
+            rgba(255, 253, 244, 0.45) 50%,
+            rgba(255, 253, 244, 0.25) 70%,
+            rgba(255, 253, 244, 0.15) 85%,
+            rgba(255, 253, 244, 0.05) 100%
+        ),
+        url("7d06da30-60ad-4a7d-8936-f92004d7eba7.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+/* Footer */
+footer {
+    width: 160px;
+    aspect-ratio: 4 / 3;
+    margin: 24px auto;
+    background-image: url("leaf.png");
+    background-size: 120%;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+}
+
+.footer {
+    text-align: center;
+}
+
+.footer p {
+    font-size: 0.85rem;
+    line-height: 1.35;
+}
+
+.hr1,
+.hr2 {
+    border: none;
+    height: 1px;
+}
+
+.hr1 {
+    background-color: goldenrod;
+}
+
+.hr2 {
+    background-color: rgb(30, 133, 60);
+}
+
+/* Responsive */
+@media (max-width: 750px) {
+    .sections {
+        grid-template-columns: 1fr;
+    }
+
+    ul {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 71px);
+        background: rgb(221, 219, 209);
+        text-align: center;
+        display: none;
+        margin-top: calc(4vw + 30px);
+    }
+
+    ul li {
+        display: block;
+        padding: 0;
+        margin: 3.6rem 0;
+    }
+    
+    ul li a {
+        padding: 14px 18px;
+        font-size: 1.05rem;
+    }
+    
+    #icon {
+        display: block;
+    }
+
+    #checkbox:checked ~ ul {
+        display: block;
+    }
+
+    .dropdown {
+        position: static;
+    }
+
+    .content {
+        position: static;
+        transform: none;
+        background: rgb(221, 219, 209);
+        max-width: 220px;
+        margin: 8px auto 0;
+        border-radius: 6px;
+        display: none;
+    }
+
+    .content.active {
+        display: block;
+    }
+}
+
+@media (max-width: 400px){
+    #top2 {
+        display: none;
+    }
+}

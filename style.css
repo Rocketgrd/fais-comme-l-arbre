@@ -1,0 +1,336 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+body {
+    
+    background-color: rgb(255, 253, 244);
+    font-family: "Poppins", sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 26px 0%;
+    align-items: center;
+    background: rgb(228, 240, 189);
+    height: calc(4vw + 30px);
+    border-bottom: 1px solid  rgb(172, 189, 115);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+#img1{
+    padding: 0.3em;    
+}
+
+#top1 {
+    display: flex;
+    height: calc(4vw + 30px);
+    
+    
+    
+
+}
+#top2 {
+   
+    height: calc(1vw + 30px);
+    display: flex;
+    align-content: center;
+    margin-top: 0%;
+    margin-left: calc( + 7vw);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgb(228, 240, 189);
+    border: 1px solid rgb(124, 140, 71);
+    border-radius: 12px;
+    min-width: 180px;
+    z-index: 1000;
+    
+}
+@media screen and (min-width: 701px) {
+    .dropdown:hover .content {
+        display: block;
+    }
+}
+
+
+.content a {
+    display: block;
+    padding: 10px 15px;
+    margin: 0;
+    color: rgba(0, 0, 0, 0.76);
+}
+
+.content a:hover {
+    background: rgb(172, 189, 115);
+}
+
+
+
+
+
+
+ul {
+    list-style: none;
+}
+
+ul li {
+    display: inline-block;
+}
+
+ul li a {
+    text-decoration: none;
+    color: rgba(0, 0, 0, 0.76);
+    padding: 12px 15px;
+    border-radius: 7px;
+    transition: all .3s ease;
+}
+
+ul li a:hover,
+ul li a.active {
+    color: #FFF;
+    background:  rgb(172, 189, 115);
+}
+
+#icon {
+    background-color:  rgb(204, 224, 138);
+    padding: 5px 7px 3px 7px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+#icon svg {
+    color: goldenrod;
+    height: 28px;
+    transition: all .3s ease;
+    
+}
+
+
+
+#icon:hover svg {
+    color: #FFF;
+}
+
+#checkbox,
+#icon {
+    display: none;
+}
+
+
+
+
+
+
+@media screen and (max-width: 700px) {
+    
+   
+    .dropdown {
+        position: static;
+    }
+
+    .content {
+        position: static;
+        transform: none;
+        min-width: auto;
+        background: rgb(204, 224, 138);
+        margin-top: 5px;
+        display: none;
+        width: auto;
+        max-width: 220px;
+        margin: 8px auto 0;
+        padding: 6px 0;
+        border-radius: 6px;
+    }
+
+   
+
+    .content.active {
+        display: block;
+    }
+
+    .content a {
+        
+        display: block;
+        padding: 8px 12px;
+        font-size: 0.95rem;
+    }
+
+    
+    nav {
+        border-bottom: 1px solid  rgb(172, 189, 115);
+    }
+
+    ul {
+        position: absolute;
+        width: 100%;
+        height: calc(100vh - 71px);
+        background-color:  rgb(172, 189, 115);
+        left: 0;
+        top: 0;
+        text-align: center;
+        display: none;
+        margin-top: calc(4vw + 30px);
+    }
+
+    ul li {
+        display: block;
+        padding: 10px 15px;
+    }
+
+    ul li a {
+        display: block;
+        padding: 10px 0;
+    }
+
+    #icon {
+        display: block;
+    }
+
+    #checkbox:checked~ul {
+        display: block;
+    }
+    footer {
+        width: 180px;
+    }
+
+    .footer p {
+        font-size: 0.8rem;
+    }
+    
+     .sections {
+        grid-template-columns: 1fr;
+    }
+    
+}
+
+.sections {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 1400px;
+    margin: 1.5rem auto;
+    gap: 1.5rem;
+}
+
+/* sections pleine largeur */
+.intro,
+.ateliers {
+    grid-column: 1 / -1;
+}
+
+/* blocs normaux */
+.contact,
+.seances {
+    border: 2px solid rgb(228, 240, 189);
+    padding: 1.5rem;
+}
+
+
+.intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgb(255, 253, 244,0.5);
+    z-index: 0;
+}
+
+.intro > * {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+   
+}
+
+.intro {
+    position: relative;
+    background-image: url("PHOTOS/IMG_2520.JPG");
+    background-size: cover;
+    background-position: center;
+    padding: 3rem;
+    color: rgba(0, 0, 0, 0.76);
+    overflow: hidden;
+    height: fit-content;
+}
+
+
+
+ .contact {
+    flex: 1;
+    border: 2px solid rgb(228, 240, 189);
+    padding: 1.5rem;
+    background-color: rgb(233, 245, 195);
+}   
+.seances {
+    flex: 1;
+    border: 2px solid rgb(228, 240, 189);
+    padding: 1.5rem;
+}    
+.ateliers {
+    flex: 1;
+    border: 2px solid rgb(228, 240, 189);
+    padding: 1.5rem;
+}    
+
+h1 {
+    text-align: center;
+    text-decoration: underline rgb(172, 189, 115);
+    margin-top: 1vw;
+    margin: 1vw;
+}
+
+footer {
+    width: 160px;
+    aspect-ratio: 4 / 3;
+    margin: 24px auto;
+    background-image: url("leaf.png");
+    background-size: 120%;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+}
+
+
+
+.footer {
+    text-align: center;
+    color: rgb(0, 0, 0);
+}
+
+.footer p {
+    font-size: 0.85rem;
+    line-height: 1.35;
+}
+
+
+
+.hr2 {
+    border: none;
+    background-color: rgb(30, 133, 60);
+    height: 1px;
+}
+
+.hr1 {
+    border: none;
+    background-color: rgb(124, 140, 71);
+    height: 1px;
+
+}
